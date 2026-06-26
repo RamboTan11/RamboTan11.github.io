@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "project_id": "domi-assistant",
+  "active_milestone": "M4",
+  "last_updated": "2026-06-26 15:35:00",
+  "tasks": [
+    {
+      "id": "T-MVP-002-A",
+      "title": "A. CSV 解析纯函数 + 单元测试",
+      "milestone": "M4",
+      "type": "frontend-feature",
+      "user_gate": false,
+      "status": "passed",
+      "notes": "[PASS] 2026-06-26 15:42 — 所有 29 项检查通过，build + test 全绿，详见 .sdd/test-reports/test-T-MVP-002-A.md",
+      "depends_on": [],
+      "files_to_create": [
+        "frontend/src/services/csvParser.js",
+        "frontend/src/services/csvParser.test.js"
+      ],
+      "files_to_modify": [],
+      "acceptance_criteria": [],
+      "technical_checks": [
+        "papaparse 已在 frontend/package.json dependencies（运行时依赖，非 devDependencies）",
+        "@types/papaparse 已安装（devDependencies）",
+        "npm run build 通过",
+        "vitest 全绿，覆盖以下用例：",
+        "  - 合法的标准 CSV（中英文表头均可，6 列均有数据）",
+        "  - 中英混排表头映射正确",
+        "  - 数值字段为空字符串时被标记为 NON_NUMERIC（非转 0）",
+        "  - 数值字段为负数/0 时被标记为 NEGATIVE_ZERO",
+        "  - 渠道名不在 PREDEFINED_CHANNELS 枚举中时被标记为 CHANNEL_NOT_ALLOWED",
+        "  - 文件大小超过 2MB 返回 FILE_TOO_LARGE",
+        "  - 数据行超过 200 行返回 TOO_MANY_ROWS",
+        "  - 空文件返回 EMPTY_FILE",
+        "  - 缺少必需列返回 INVALID_HEADER",
+        "csvParser.js 为纯函数：不修改入参，不在内部直接操作 DOM / Pinia / localStorage",
+        "返回值的 rows 数组中每个对象只含规范化的 number 类型（不含空字符串）",
+        "skipped 数组每项包含 rowNumber / raw / reason"
+      ],
+      "notes": [
+        "应用项目经验：验收阶段默认行为规范（数字字段空值/非法显式拒绝）",
+        "应用系统级经验：schema 迁移必须显式处理老字段映射（CSV 中英表头显式映射表见 api-contracts.md § A.1）",
+        "Papa.parse 使用 worker: false（同步），无需处理 Web Worker 边界",
+        "Papa.parse 的 header: true 会自动将首行当作表头并返回对象数组，无需手动处理",
+        "表头规范化：大小写不敏感、去首尾空格后再匹配",
+        "channels store 中的 PREDEFINED_CHANNELS 定义为常量，csvParser.js 需引用该常量"
+      ],
+      "developer_id": null,
+      "tester_id": null,
+      "retry_count": 0,
+      "blocked": false,
+      "parent": "T-MVP-002"
+    },
+    {
+      "id": "T-MVP-002-B",
+      "title": "B. PageInput 上传集成 + upsert 合并",
+      "milestone": "M4",
+      "type": "frontend-feature",
+      "user_gate": false,
+      "status": "passed",
+      "notes": [
+        "应用项目经验：Toast 状态语义必须拆分（success/error/info 各自独立 CSS + 位置 + 定时器）",
+        "应用项目经验：进度反馈必须细化到阶段（读取 → 解析 → 合并 → 完成）",
+        "应用项目经验：死链组件及时清理（processFile 不再是死链）",
+        "应用项目经验：多渠道需求同步规范（上传后渠道数变化，需确认报告页下游消费）",
+        "Papa.parse 使用 worker: false（同步），无需进度回调；若需要 UI 反馈可在调用前后手动更新 infoMessage"
+      ],
+      "developer_id": null,
+      "tester_id": null,
+      "retry_count": 0,
+      "blocked": false,
+      "parent": "T-MVP-002"
+    },
+    {
+      "id": "T-MVP-002-C",
+      "title": "C. 全链路验收：CSV 导入 → 渠道表变化 → 报告生成",
+      "milestone": "M4",
+      "type": "frontend-feature",
+      "user_gate": true,
+      "status": "pending",
+      "depends_on": ["T-MVP-002-B"],
+      "files_to_create": [],
+      "files_to_modify": [],
+      "acceptance_criteria": [
+        "用户下载 CSV 模板，填写数据（例：搜索引擎 + 花费 5000 + 曝光 100000），保存",
+        "用户在数据输入页拖拽该 CSV 到上传区",
+        "页面显示 info toast 或 modal 展示『成功 1 / 跳过 0』",
+        "渠道表格新增/更新了对应行，数值字段显示 CSV 中填写的数字",
+        "用户点击『开始智能分析』，报告页正确展示 CSV 中的数据",
+        "用户上传包含非法行的 CSV（如空白花费），有效行仍被导入，跳过行在 modal 中列出『第 N 行：花费 格式错误』",
+        "用户上传 > 2MB 的 CSV，页面底部出现红色 error toast，不修改渠道数据"
+      ],
+      "technical_checks": [
+        "npm run build 通过",
+        "npm run test:unit 全绿（csvParser.test.js 覆盖完整）",
+        "全链路路径在 dev server（localhost:5175）验证通过"
+      ],
+      "notes": [
+        "user_gate=true，触发用户门禁",
+        "需要准备测试 CSV 文件（模板 + 合法样例 + 非法样例 + 超限样例）",
+        "全链路验收需 Developer 配合准备测试数据"
+      ],
+      "developer_id": null,
+      "tester_id": null,
+      "retry_count": 0,
+      "blocked": false,
+      "user_gate_description": "用户在数据输入页实际完成一次完整 CSV 导入流程：从下载模板 → 填写 → 上传 → 查看摘要 → 生成报告",
+      "parent": "T-MVP-002"
+    }
+  ]
+}

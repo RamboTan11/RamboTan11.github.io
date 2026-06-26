@@ -1,0 +1,3798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多米AI营销助手 - 原型预览</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1C5BFA;
+            --primary-hover: #0D4BE2;
+            --primary-light: #E8EEFF;
+            --success: #21C05A;
+            --success-light: rgba(33, 192, 90, 0.1);
+            --warning: #F59E0B;
+            --warning-light: rgba(245, 158, 11, 0.1);
+            --error: #EF4444;
+            --error-light: rgba(239, 68, 68, 0.1);
+            --accent: #B84FF0;
+            --accent-light: rgba(184, 79, 240, 0.1);
+            --background: #F7F7FC;
+            --surface: #FFFFFF;
+            --surface-hover: #FAFAFA;
+            --border: #E0E1EB;
+            --text-primary: #141526;
+            --text-secondary: #737A8C;
+            --text-tertiary: #A1A5B8;
+            --shadow-sm: 0 2px 8px rgba(20, 21, 38, 0.08);
+            --shadow-md: 0 4px 16px rgba(20, 21, 38, 0.12);
+            --shadow-lg: 0 8px 32px rgba(20, 21, 38, 0.16);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== Page Navigation ========== */
+        .page-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: var(--surface);
+            padding: 8px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+        }
+
+        .page-nav-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .page-nav-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .page-nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ========== Header ========== */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 48px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* ========== Main Content ========== */
+        .main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px 80px;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            text-align: center;
+            padding: 32px 0;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--primary-light), rgba(184, 79, 240, 0.1));
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        /* ========== Card ========== */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-left: auto;
+        }
+
+        /* ========== Form ========== */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text-primary);
+            background: var(--surface);
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        /* ========== File Upload ========== */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--background);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .file-upload-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .file-upload-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .file-upload-hint {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .template-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .template-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        /* ========== Multi-Channel Input ========== */
+        .channel-input-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .channel-input-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .btn-add-channel {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-channel:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-add-channel:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-add-channel:disabled:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .channel-picker {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            min-width: 160px;
+            overflow: hidden;
+        }
+
+        .channel-picker.visible {
+            display: block;
+        }
+
+        .channel-picker-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .channel-picker-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .channel-picker-item .picker-icon {
+            font-size: 16px;
+        }
+
+        .channel-input-header {
+            position: relative;
+        }
+
+        .channel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .channel-row-header {
+            display: grid;
+            grid-template-columns: 32px 1fr 90px 90px 90px 90px 90px;
+            gap: 6px;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+        }
+
+        .header-cell {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .header-cell:first-child {
+            justify-content: center;
+        }
+
+        .header-cell.channel-label {
+            justify-content: flex-start;
+        }
+
+        .channel-row {
+            display: grid;
+            grid-template-columns: 32px 1fr 90px 90px 90px 90px 90px;
+            gap: 6px;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .channel-row:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(28, 91, 250, 0.1);
+        }
+
+        .channel-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+        }
+
+        .channel-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .channel-name-input {
+            flex: 1;
+            min-width: 0;
+            max-width: 140px;
+            height: 32px;
+            padding: 0 22px 0 8px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 6px center;
+        }
+
+        .channel-name-input:hover {
+            border-color: var(--border);
+            background-color: var(--background);
+        }
+
+        .channel-name-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--surface);
+        }
+
+        .channel-input {
+            width: 100%;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            text-align: right;
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .channel-input:hover {
+            border-color: var(--border);
+            background: var(--background);
+        }
+
+        .channel-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface);
+        }
+
+        .channel-remove {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            transition: all 0.2s ease;
+        }
+
+        .channel-remove:hover {
+            background: var(--error-light);
+            color: var(--error);
+        }
+
+        .channel-total-row {
+            display: grid;
+            grid-template-columns: 32px 1fr 90px 90px 90px 90px 90px;
+            gap: 6px;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        }
+
+        .channel-total-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .channel-total-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 80px;
+            text-align: right;
+        }
+
+        /* ========== File Upload ========== */
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--background);
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: scale(1.02);
+        }
+
+        /* ========== Preview Modal ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(20, 21, 38, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-overlay.show .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--background);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--error-light);
+            color: var(--error);
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        /* Excel Preview Table */
+        .excel-preview {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .excel-preview th {
+            background: var(--background);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .excel-preview td {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .excel-preview .sheet-name {
+            background: var(--primary-light);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--background);
+        }
+
+        .btn-modal-secondary {
+            height: 36px;
+            padding: 0 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-secondary:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .btn-modal-primary {
+            height: 36px;
+            padding: 0 16px;
+            background: var(--primary);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        /* ========== Dimension Chips ========== */
+        .chips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 120px;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .chip.selected {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .chip-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .chip.selected .chip-checkbox {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .chip-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* ========== Template Cards ========== */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .template-card {
+            padding: 16px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .template-card:hover {
+            border-color: var(--primary);
+        }
+
+        .template-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .template-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .template-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .template-desc {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .template-radio {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            margin: 10px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .template-card.selected .template-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .template-card.selected .template-radio::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* ========== Primary Button ========== */
+        .btn-primary {
+            height: 48px;
+            padding: 0 24px;
+            background: linear-gradient(135deg, var(--primary), #0D4BE2);
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(28, 91, 250, 0.4);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(28, 91, 250, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ========== Report Header ========== */
+        .report-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .report-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .report-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            height: 36px;
+            padding: 0 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .action-btn.accent {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .action-btn.accent:hover {
+            opacity: 0.9;
+        }
+
+        .action-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ========== Dropdown Compare ========== */
+        .dropdown-compare {
+            position: relative;
+        }
+
+        .dropdown-compare-btn {
+            height: 36px;
+            padding: 0 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-compare-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .dropdown-compare-btn.active {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .dropdown-compare-panel {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 320px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+
+        .dropdown-compare-panel.show {
+            display: block;
+            animation: fadeInUp 0.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dropdown-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-subtitle {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .dropdown-list {
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--background);
+        }
+
+        .dropdown-item.selected {
+            background: var(--accent-light);
+        }
+
+        .dropdown-item-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item.selected .dropdown-item-radio {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .dropdown-item.selected .dropdown-item-radio::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .dropdown-item-content {
+            flex: 1;
+        }
+
+        .dropdown-item-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .dropdown-item-meta {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .dropdown-item-stats {
+            text-align: right;
+        }
+
+        .dropdown-item-stat {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .dropdown-item-stat-label {
+            font-size: 10px;
+            color: var(--text-tertiary);
+        }
+
+        .dropdown-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            background: var(--background);
+        }
+
+        .dropdown-footer-hint {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .dropdown-compare-action {
+            width: 100%;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-compare-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 79, 240, 0.3);
+        }
+
+        .dropdown-compare-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ========== Stats Grid ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .stat-card {
+            padding: 14px;
+            background: var(--background);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-value.positive {
+            color: var(--success);
+        }
+
+        .stat-value.negative {
+            color: var(--error);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .stat-change {
+            font-size: 10px;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .stat-change.up {
+            color: var(--success);
+        }
+
+        .stat-change.down {
+            color: var(--error);
+        }
+
+        /* ========== Findings ========== */
+        .findings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .finding-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px;
+            background: var(--background);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .finding-number {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .finding-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* ========== Chart Container ========== */
+        .chart-container {
+            background: var(--background);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+            height: 120px;
+            margin-bottom: 12px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            border-radius: 4px 4px 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 8px;
+            transition: all 0.3s ease;
+            min-width: 60px;
+        }
+
+        .chart-bar:hover {
+            transform: scaleY(1.05);
+            background: linear-gradient(180deg, var(--primary-hover), var(--primary));
+        }
+
+        .chart-bar-label {
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* ========== Recommendations ========== */
+        /* ========== Channel Analysis Table ========== */
+        .channel-analysis-table {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .channel-analysis-header {
+            display: grid;
+            grid-template-columns: 140px 80px 80px 80px 60px 80px 60px;
+            gap: 8px;
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--background);
+            border-radius: var(--radius-sm);
+        }
+
+        .channel-analysis-header span {
+            text-align: right;
+        }
+
+        .channel-analysis-header span:first-child {
+            text-align: left;
+        }
+
+        .channel-analysis-row {
+            display: grid;
+            grid-template-columns: 140px 80px 80px 80px 60px 80px 60px;
+            gap: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .channel-analysis-row:hover {
+            background: var(--surface-hover);
+        }
+
+        .channel-analysis-row span:not(.channel-badge):not(.channel-name-cell span:last-child) {
+            text-align: right;
+            color: var(--text-primary);
+        }
+
+        .channel-analysis-row.total {
+            background: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .channel-analysis-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .channel-badge {
+            font-size: 14px;
+        }
+
+        .channel-analysis-row span:last-child {
+            font-weight: 600;
+        }
+
+        .roi-high {
+            color: var(--success) !important;
+        }
+
+        .roi-medium {
+            color: var(--warning) !important;
+        }
+
+        .roi-low {
+            color: var(--error) !important;
+        }
+
+        .recommendations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px;
+            background: var(--background);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--success);
+        }
+
+        .recommendation-item.priority-medium {
+            border-left-color: var(--warning);
+        }
+
+        .recommendation-priority {
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .priority-high {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .priority-medium {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .recommendation-content {
+            flex: 1;
+        }
+
+        .recommendation-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .recommendation-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== KPI Grid ========== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .kpi-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            background: var(--background);
+            border-radius: var(--radius-md);
+        }
+
+        .kpi-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .kpi-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== ROI Donut ========== */
+        .roi-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .roi-donut {
+            position: relative;
+            width: 160px;
+            height: 160px;
+        }
+
+        .roi-circle {
+            fill: none;
+            stroke: var(--primary-light);
+            stroke-width: 18;
+        }
+
+        .roi-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 18;
+            stroke-linecap: round;
+            stroke-dasharray: 395;
+            stroke-dashoffset: 99;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .roi-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .roi-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .roi-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ========== History Reports Page ========== */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .report-list {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .report-list-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .report-list-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .report-list-count {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .report-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-item:hover {
+            background: var(--background);
+        }
+
+        .report-item.selected {
+            background: var(--primary-light);
+            border-left: 3px solid var(--primary);
+        }
+
+        .report-item-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .report-item.selected .report-item-checkbox {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .report-item-content {
+            flex: 1;
+        }
+
+        .report-item-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .report-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .report-item-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .report-item-badge.channel {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .report-item-badge.diagnosis {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .report-item-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .report-item-stats {
+            display: flex;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .report-item-stat {
+            min-width: 80px;
+        }
+
+        .report-item-stat-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .report-item-stat-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .report-item-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .report-item:hover .report-item-actions {
+            opacity: 1;
+        }
+
+        .mini-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .mini-btn.danger:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        /* ========== Compare Bar ========== */
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 16px 48px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            box-shadow: 0 -4px 16px rgba(20, 21, 38, 0.1);
+        }
+
+        .compare-bar.active {
+            display: flex;
+        }
+
+        .compare-bar-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .compare-bar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .compare-bar-title-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .compare-bar-count {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .compare-bar-selected {
+            display: flex;
+            gap: 8px;
+        }
+
+        .compare-bar-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+        }
+
+        .compare-bar-chip-remove {
+            width: 16px;
+            height: 16px;
+            border: none;
+            background: var(--border);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .compare-bar-chip-remove:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        .compare-bar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-compare-action {
+            height: 40px;
+            padding: 0 20px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-compare-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 79, 240, 0.3);
+        }
+
+        .btn-compare-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-clear {
+            height: 40px;
+            padding: 0 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-clear:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        /* ========== Comparison View ========== */
+        .comparison-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .comparison-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--accent-light);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .comparison-vs {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-tertiary);
+        }
+
+        .comparison-titles {
+            display: flex;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .comparison-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ========== Comparison Charts ========== */
+        .comparison-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 100px;
+            margin-bottom: 8px;
+        }
+
+        .comparison-bar-group {
+            flex: 1;
+            display: flex;
+            gap: 4px;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .comparison-bar {
+            width: 24px;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-bar:nth-child(1) {
+            background: var(--primary);
+        }
+
+        .comparison-bar:nth-child(2) {
+            background: var(--accent);
+        }
+
+        .comparison-bar:hover {
+            transform: scaleY(1.05);
+        }
+
+        .comparison-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .comparison-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-metric:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-metric-name {
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .comparison-metric-values {
+            display: flex;
+            gap: 16px;
+        }
+
+        .comparison-metric-value {
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .comparison-metric-value:first-child {
+            color: var(--primary);
+        }
+
+        .comparison-metric-value:last-child {
+            color: var(--accent);
+        }
+
+        .comparison-change {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+        }
+
+        .comparison-change.up {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .comparison-change.down {
+            background: var(--error-light);
+            color: var(--error);
+        }
+
+        .comparison-change.neutral {
+            background: var(--background);
+            color: var(--text-secondary);
+        }
+
+        /* ========== Page Visibility ========== */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 16px;
+            }
+            
+            .main {
+                padding: 80px 16px 100px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .report-item-stats {
+                margin-top: 12px;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Page Navigation -->
+    <nav class="page-nav">
+        <button class="page-nav-btn active" onclick="showPage('input')">数据输入</button>
+        <button class="page-nav-btn" onclick="showPage('report')">报告查看</button>
+        <button class="page-nav-btn" onclick="showPage('history')">历史报告</button>
+    </nav>
+
+    <!-- ========== PAGE 1: Data Input ========== -->
+    <div id="page-input" class="page active">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">多米AI营销助手</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" title="历史报告" onclick="showPage('history')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="帮助">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="hero">
+                <div class="hero-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    AI驱动 · 智能分析 · 专业报告
+                </div>
+                <h1>新建营销数据分析</h1>
+                <p>输入营销数据，AI将自动生成专业的分析报告</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2 class="card-title">营销数据输入</h2>
+                    <span class="card-subtitle">必填</span>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="form-row" style="margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label class="form-label">开始日期</label>
+                        <input type="date" class="form-input" value="2024-02-01">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">结束日期</label>
+                        <input type="date" class="form-input" value="2024-02-28">
+                    </div>
+                </div>
+
+                <!-- Multi-Channel Input -->
+                <div class="channel-input-header">
+                    <span class="channel-input-label">渠道数据</span>
+                    <button id="btn-add-channel" class="btn-add-channel" type="button">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        添加渠道
+                    </button>
+                    <!-- Channel picker dropdown (anchored to header) -->
+                    <div class="channel-picker" id="channelPicker"></div>
+                </div>
+
+                <div class="channel-list">
+                    <div class="channel-row-header">
+                        <span class="header-cell"></span>
+                        <div class="channel-name header-cell channel-label">
+                            <span>渠道名称</span>
+                        </div>
+                        <span class="header-cell">花费(元)</span>
+                        <span class="header-cell">曝光量</span>
+                        <span class="header-cell">点击量</span>
+                        <span class="header-cell">转化数</span>
+                        <span class="header-cell">收入(元)</span>
+                    </div>
+                    
+                    <!-- Default 1 channel, up to 3 total -->
+                    <div class="channel-row" id="channel-1">
+                        <button class="channel-remove" onclick="removeChannel(1)" title="移除">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                        <div class="channel-name">
+                            <div class="channel-icon">🔍</div>
+                            <select class="channel-name-input" onchange="onChannelTypeChange(this)">
+                                <option value="搜索引擎" selected>搜索引擎</option>
+                                <option value="社交媒体">社交媒体</option>
+                                <option value="电商平台">电商平台</option>
+                                <option value="线下活动">线下活动</option>
+                            </select>
+                        </div>
+                        <input type="number" class="channel-input" value="5000" placeholder="0">
+                        <input type="number" class="channel-input" value="50000" placeholder="0">
+                        <input type="number" class="channel-input" value="2500" placeholder="0">
+                        <input type="number" class="channel-input" value="100" placeholder="0">
+                        <input type="number" class="channel-input" value="30000" placeholder="0">
+                    </div>
+                    <script>document.querySelector('.channel-row').dataset.lastValue='搜索引擎';</script>
+                </div>
+
+                <!-- Total Row -->
+                <div class="channel-total-row">
+                    <span></span>
+                    <span class="channel-total-label">合计</span>
+                    <span class="channel-total-value" id="total-spend">¥12,000</span>
+                    <span class="channel-total-value" id="total-impression">120,000</span>
+                    <span class="channel-total-value" id="total-click">6,000</span>
+                    <span class="channel-total-value" id="total-conversion">240</span>
+                    <span class="channel-total-value" id="total-revenue">¥72,000</span>
+                </div>
+
+                <!-- File Upload -->
+                <div class="form-group full-width" style="margin-top: 20px;">
+                    <label class="form-label" style="margin-bottom: 8px; display: block;">或上传数据文件</label>
+                    <div class="file-upload-area" id="fileUploadArea" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" onclick="document.getElementById('fileInput').click()">
+                        <div class="file-upload-icon">📁</div>
+                        <div class="file-upload-text">拖拽文件到此处或点击上传</div>
+                        <div class="file-upload-hint">
+                            点击下载
+                            <a href="#" class="template-link" onclick="event.stopPropagation(); downloadTemplate('csv'); return false;">CSV</a>
+                            或
+                            <a href="#" class="template-link" onclick="event.stopPropagation(); downloadTemplate('xlsx'); return false;">Excel</a>
+                            格式模板
+                        </div>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleFileSelect(event)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h2 class="card-title">选择分析维度</h2>
+                    <span class="card-subtitle">可多选</span>
+                </div>
+                
+                <div class="chips-grid">
+                    <div class="chip selected" onclick="toggleChip(this)">
+                        <div class="chip-checkbox">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <span class="chip-label">漏斗分析</span>
+                    </div>
+                    <div class="chip selected" onclick="toggleChip(this)">
+                        <div class="chip-checkbox">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <span class="chip-label">ROI分析</span>
+                    </div>
+                    <div class="chip" onclick="toggleChip(this)">
+                        <div class="chip-checkbox"></div>
+                        <span class="chip-label">渠道效果</span>
+                    </div>
+                    <div class="chip" onclick="toggleChip(this)">
+                        <div class="chip-checkbox"></div>
+                        <span class="chip-label">趋势分析</span>
+                    </div>
+                    <div class="chip" onclick="toggleChip(this)">
+                        <div class="chip-checkbox"></div>
+                        <span class="chip-label">异常识别</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📋</div>
+                    <h2 class="card-title">选择报告模板</h2>
+                    <span class="card-subtitle">单选</span>
+                </div>
+                
+                <div class="template-grid">
+                    <div class="template-card selected" onclick="selectTemplate(this)">
+                        <div class="template-icon">📊</div>
+                        <div class="template-name">营销活动分析报告</div>
+                        <div class="template-desc">全面覆盖所有维度</div>
+                        <div class="template-radio"></div>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate(this)">
+                        <div class="template-icon">🎯</div>
+                        <div class="template-name">渠道专项报告</div>
+                        <div class="template-desc">聚焦渠道效果分析</div>
+                        <div class="template-radio"></div>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate(this)">
+                        <div class="template-icon">🔍</div>
+                        <div class="template-name">营销活动分析报告</div>
+                        <div class="template-desc">聚焦问题和优化点</div>
+                        <div class="template-radio"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="generateReport()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                开始智能分析
+            </button>
+        </main>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div class="modal-overlay" id="filePreviewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">📋 文件预览</span>
+                <button class="modal-close" onclick="closeFilePreview()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="filePreviewContent">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-secondary" onclick="closeFilePreview()">取消</button>
+                <button class="btn-modal-primary" onclick="confirmFileImport()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    确认导入
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 2: Report View ========== -->
+    <div id="page-report" class="page">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">多米AI营销助手</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showPage('history')" title="历史报告">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" onclick="showPage('input')" title="新建分析">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="导出报告">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="report-header">
+                <div>
+                    <h1 class="report-title">营销活动分析报告</h1>
+                    <p class="report-meta">生成时间：2024-02-28 18:30 · 花费 ¥12,000</p>
+                </div>
+                <div class="report-actions">
+                    <!-- Dropdown Compare Button -->
+                    <div class="dropdown-compare">
+                        <button class="dropdown-compare-btn" id="dropdownCompareBtn" onclick="toggleDropdownCompare()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                            历史报告对比
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown-compare-panel" id="dropdownComparePanel">
+                            <div class="dropdown-header">
+                                <div class="dropdown-title">
+                                    <span>🔄</span>
+                                    选择历史报告
+                                </div>
+                                <span class="dropdown-subtitle">选择一个报告与当前报告对比</span>
+                            </div>
+                            <div class="dropdown-list" id="dropdownCompareList">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div class="dropdown-footer">
+                                <div class="dropdown-footer-hint" id="dropdownHint">请选择一个历史报告</div>
+                                <button class="dropdown-compare-action" id="dropdownCompareAction" onclick="startCompareFromDropdown()" disabled>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="20" x2="18" y2="10"/>
+                                        <line x1="12" y1="20" x2="12" y2="4"/>
+                                        <line x1="6" y1="20" x2="6" y2="14"/>
+                                    </svg>
+                                    开始对比
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2 class="card-title">数据概览</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">12,000</div>
+                        <div class="stat-label">花费（元）</div>
+                        <div class="stat-change up">↑ 20%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">120,000</div>
+                        <div class="stat-label">曝光量</div>
+                        <div class="stat-change up">↑ 20%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">6,000</div>
+                        <div class="stat-label">点击量</div>
+                        <div class="stat-change up">↑ 20%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">240</div>
+                        <div class="stat-label">转化数</div>
+                        <div class="stat-change up">↑ 20%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">72,000</div>
+                        <div class="stat-label">收入（元）</div>
+                        <div class="stat-change up">↑ 44%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💡</div>
+                    <h2 class="card-title">核心发现</h2>
+                </div>
+                
+                <div class="findings-list">
+                    <div class="finding-item">
+                        <span class="finding-number">1</span>
+                        <p class="finding-text">整体ROI达到6.0，环比上月（5.0x）提升20%，营销效率显著改善</p>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">2</span>
+                        <p class="finding-text">社交媒体渠道表现突出，转化率高达6.5%，是表现最好的渠道</p>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">3</span>
+                        <p class="finding-text">CPA（获客成本）降至50元，环比下降10%，获客效率提升</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h2 class="card-title">渠道效果分析</h2>
+                </div>
+                
+                <div class="channel-analysis-table">
+                    <div class="channel-analysis-header">
+                        <span>渠道</span>
+                        <span>花费</span>
+                        <span>曝光</span>
+                        <span>点击</span>
+                        <span>转化</span>
+                        <span>收入</span>
+                        <span>ROI</span>
+                    </div>
+                    <div class="channel-analysis-row">
+                        <div class="channel-analysis-cell channel-name-cell">
+                            <span class="channel-badge">🔍</span>
+                            <span>搜索引擎</span>
+                        </div>
+                        <span>¥5,000</span>
+                        <span>50,000</span>
+                        <span>2,500</span>
+                        <span>100</span>
+                        <span>¥30,000</span>
+                        <span class="roi-high">6.0x</span>
+                    </div>
+                    <div class="channel-analysis-row">
+                        <div class="channel-analysis-cell channel-name-cell">
+                            <span class="channel-badge">📱</span>
+                            <span>社交媒体</span>
+                        </div>
+                        <span>¥4,000</span>
+                        <span>40,000</span>
+                        <span>2,000</span>
+                        <span>130</span>
+                        <span>¥26,000</span>
+                        <span class="roi-high">6.5x</span>
+                    </div>
+                    <div class="channel-analysis-row">
+                        <div class="channel-analysis-cell channel-name-cell">
+                            <span class="channel-badge">🛒</span>
+                            <span>电商平台</span>
+                        </div>
+                        <span>¥3,000</span>
+                        <span>30,000</span>
+                        <span>1,500</span>
+                        <span>10</span>
+                        <span>¥16,000</span>
+                        <span class="roi-medium">5.3x</span>
+                    </div>
+                    <div class="channel-analysis-row total">
+                        <div class="channel-analysis-cell channel-name-cell">
+                            <span>合计</span>
+                        </div>
+                        <span>¥12,000</span>
+                        <span>120,000</span>
+                        <span>6,000</span>
+                        <span>240</span>
+                        <span>¥72,000</span>
+                        <span class="roi-high">6.0x</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <h2 class="card-title">漏斗分析</h2>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-bars">
+                        <div class="chart-bar" style="height: 120px;">
+                            <span class="chart-bar-label">12万</span>
+                        </div>
+                        <div class="chart-bar" style="height: 60px;">
+                            <span class="chart-bar-label">6千</span>
+                        </div>
+                        <div class="chart-bar" style="height: 24px;">
+                            <span class="chart-bar-label">240</span>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot" style="background: var(--primary);"></div>
+                            <span>曝光 → 点击 → 转化</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-item">
+                        <div class="kpi-icon">📊</div>
+                        <div>
+                            <div class="kpi-value">5.0%</div>
+                            <div class="kpi-label">CTR (点击率)</div>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-icon">🎯</div>
+                        <div>
+                            <div class="kpi-value">4.0%</div>
+                            <div class="kpi-label">CVR (转化率)</div>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <div class="kpi-icon">💰</div>
+                        <div>
+                            <div class="kpi-value">¥50</div>
+                            <div class="kpi-label">CPA (获客成本)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <h2 class="card-title">ROI分析</h2>
+                </div>
+                
+                <div class="roi-container">
+                    <div class="roi-donut">
+                        <svg width="160" height="160" viewBox="0 0 160 160">
+                            <circle class="roi-circle" cx="80" cy="80" r="63"/>
+                            <circle class="roi-progress" cx="80" cy="80" r="63"/>
+                        </svg>
+                        <div class="roi-value">
+                            <div class="roi-number">6.0x</div>
+                            <div class="roi-label">整体ROI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💡</div>
+                    <h2 class="card-title">优化建议</h2>
+                </div>
+                
+                <div class="recommendations-list">
+                    <div class="recommendation-item">
+                        <span class="recommendation-priority priority-high">高优</span>
+                        <div class="recommendation-content">
+                            <div class="recommendation-title">建议增加社交媒体渠道投放预算</div>
+                            <div class="recommendation-desc">该渠道转化率（6.5%）明显高于其他渠道，建议将预算占比提升至50%以上</div>
+                        </div>
+                    </div>
+                    <div class="recommendation-item priority-medium">
+                        <span class="recommendation-priority priority-medium">中优</span>
+                        <div class="recommendation-content">
+                            <div class="recommendation-title">优化搜索广告创意</div>
+                            <div class="recommendation-desc">当前CTR为5.0%，建议通过A/B测试优化广告文案，目标提升至6%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========== PAGE 3: History Reports ========== -->
+    <div id="page-history" class="page">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">多米AI营销助手</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showPage('input')" title="新建分析">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="帮助">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon">📋</div>
+                    历史报告
+                </div>
+            </div>
+
+            <div class="report-list">
+                <div class="report-list-header">
+                    <span class="report-list-title">选择报告进行对比</span>
+                    <span class="report-list-count">共 3 份报告</span>
+                </div>
+
+                <div class="report-item" id="report-item-1" onclick="toggleSelectReport(1)">
+                    <div class="report-item-checkbox">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="report-item-content">
+                        <div class="report-item-header">
+                            <span class="report-item-title">营销活动分析报告</span>
+                            <span class="report-item-badge">综合</span>
+                        </div>
+                        <div class="report-item-meta">2024-01-31 14:30 · 搜索引擎 · 花费 ¥10,000</div>
+                    </div>
+                    <div class="report-item-stats">
+                        <div class="report-item-stat">
+                            <div class="report-item-stat-value">5.0x</div>
+                            <div class="report-item-stat-label">ROI</div>
+                        </div>
+                        <div class="report-item-stat">
+                            <div class="report-item-stat-value">¥50K</div>
+                            <div class="report-item-stat-label">收入</div>
+                        </div>
+                    </div>
+                    <div class="report-item-actions">
+                        <button class="mini-btn" onclick="event.stopPropagation(); viewReportFromHistory(1)">查看</button>
+                        <button class="mini-btn danger" onclick="event.stopPropagation(); deleteReport(1)">删除</button>
+                    </div>
+                </div>
+
+                <div class="report-item" id="report-item-2" onclick="toggleSelectReport(2)">
+                    <div class="report-item-checkbox">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="report-item-content">
+                        <div class="report-item-header">
+                            <span class="report-item-title">营销活动分析报告</span>
+                            <span class="report-item-badge channel">渠道</span>
+                        </div>
+                        <div class="report-item-meta">2024-01-28 10:15 · 社交媒体 · 花费 ¥5,000</div>
+                    </div>
+                    <div class="report-item-stats">
+                        <div class="report-item-stat">
+                            <div class="report-item-stat-value">6.2x</div>
+                            <div class="report-item-stat-label">ROI</div>
+                        </div>
+                        <div class="report-item-stat">
+                            <div class="report-item-stat-value">¥31K</div>
+                            <div class="report-item-stat-label">收入</div>
+                        </div>
+                    </div>
+                    <div class="report-item-actions">
+                        <button class="mini-btn" onclick="event.stopPropagation(); viewReportFromHistory(2)">查看</button>
+                        <button class="mini-btn danger" onclick="event.stopPropagation(); deleteReport(2)">删除</button>
+                    </div>
+                </div>
+
+                <div class="report-item" id="report-item-3" onclick="toggleSelectReport(3)">
+                    <div class="report-item-checkbox">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="report-item-content">
+                        <div class="report-item-header">
+                            <span class="report-item-title">营销活动分析报告</span>
+                            <span class="report-item-badge diagnosis">诊断</span>
+                        </div>
+                        <div class="report-item-meta">2024-01-25 16:45 · 电商平台 · 花费 ¥8,000</div>
+                    </div>
+                    <div class="report-item-stats">
+                        <div class="report-item-stat">
+                            <div class="report-item-stat-value">3.8x</div>
+                            <div class="report-item-stat-label">ROI</div>
+                        </div>
+                        <div class="report-item-stat">
+                            <div class="report-item-stat-value">¥30K</div>
+                            <div class="report-item-stat-label">收入</div>
+                        </div>
+                    </div>
+                    <div class="report-item-actions">
+                        <button class="mini-btn" onclick="event.stopPropagation(); viewReportFromHistory(3)">查看</button>
+                        <button class="mini-btn danger" onclick="event.stopPropagation(); deleteReport(3)">删除</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Compare Bar (Fixed Bottom) -->
+        <div class="compare-bar" id="compareBar">
+            <div class="compare-bar-info">
+                <div class="compare-bar-title">
+                    <div class="compare-bar-title-icon">🔄</div>
+                    报告对比
+                </div>
+                <span class="compare-bar-count" id="compareBarCount">已选 0 份（需选择2份）</span>
+            </div>
+            <div class="compare-bar-selected" id="compareBarSelected">
+                <!-- Populated by JS -->
+            </div>
+            <div class="compare-bar-actions">
+                <button class="btn-clear" onclick="clearSelection()">清空</button>
+                <button class="btn-compare-action" id="btnCompareAction" onclick="startCompare()" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    开始对比
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 4: Comparison View ========== -->
+    <div id="page-compare" class="page">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">多米AI营销助手</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showPage('history')" title="返回">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="comparison-header">
+                <div class="comparison-badge">
+                    <span>🔄</span>
+                    报告对比分析
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="comparison-titles">
+                    <div class="comparison-title">营销活动分析报告</div>
+                    <div class="comparison-vs">VS</div>
+                    <div class="comparison-title">营销活动分析报告</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2 class="card-title">核心指标对比</h2>
+                </div>
+
+                <div class="comparison-chart">
+                    <div class="comparison-bar-group" style="height: 83px;">
+                        <div class="comparison-bar" style="height: 83px;"></div>
+                        <div class="comparison-bar" style="height: 100px;"></div>
+                    </div>
+                    <div class="comparison-bar-group" style="height: 83px;">
+                        <div class="comparison-bar" style="height: 83px;"></div>
+                        <div class="comparison-bar" style="height: 100px;"></div>
+                    </div>
+                    <div class="comparison-bar-group" style="height: 83px;">
+                        <div class="comparison-bar" style="height: 83px;"></div>
+                        <div class="comparison-bar" style="height: 100px;"></div>
+                    </div>
+                    <div class="comparison-bar-group" style="height: 83px;">
+                        <div class="comparison-bar" style="height: 83px;"></div>
+                        <div class="comparison-bar" style="height: 100px;"></div>
+                    </div>
+                    <div class="comparison-bar-group" style="height: 83px;">
+                        <div class="comparison-bar" style="height: 83px;"></div>
+                        <div class="comparison-bar" style="height: 100px;"></div>
+                    </div>
+                </div>
+                <div class="comparison-label" style="display: flex; justify-content: space-around;">
+                    <span>花费</span>
+                    <span>曝光</span>
+                    <span>点击</span>
+                    <span>转化</span>
+                    <span>收入</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <h2 class="card-title">详细对比</h2>
+                </div>
+
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">花费金额</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">¥10,000</span>
+                        <span class="comparison-metric-value">¥12,000</span>
+                        <span class="comparison-change up">↑ 20%</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">曝光量</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">100,000</span>
+                        <span class="comparison-metric-value">120,000</span>
+                        <span class="comparison-change up">↑ 20%</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">点击量</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">5,000</span>
+                        <span class="comparison-metric-value">6,000</span>
+                        <span class="comparison-change up">↑ 20%</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">转化数</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">200</span>
+                        <span class="comparison-metric-value">240</span>
+                        <span class="comparison-change up">↑ 20%</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">收入</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">¥50,000</span>
+                        <span class="comparison-metric-value">¥72,000</span>
+                        <span class="comparison-change up">↑ 44%</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">ROI</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">5.0x</span>
+                        <span class="comparison-metric-value">6.0x</span>
+                        <span class="comparison-change up">↑ 20%</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">CTR</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">5.0%</span>
+                        <span class="comparison-metric-value">5.0%</span>
+                        <span class="comparison-change neutral">持平</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">CVR</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">4.0%</span>
+                        <span class="comparison-metric-value">4.0%</span>
+                        <span class="comparison-change neutral">持平</span>
+                    </div>
+                </div>
+                <div class="comparison-metric">
+                    <span class="comparison-metric-name">CPA</span>
+                    <div class="comparison-metric-values">
+                        <span class="comparison-metric-value">¥50</span>
+                        <span class="comparison-metric-value">¥50</span>
+                        <span class="comparison-change neutral">持平</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💡</div>
+                    <h2 class="card-title">对比结论</h2>
+                </div>
+                
+                <div class="findings-list">
+                    <div class="finding-item" style="border-left-color: var(--success);">
+                        <span class="finding-number" style="background: var(--success);">✓</span>
+                        <p class="finding-text">2月整体表现优于1月，ROI从5.0x提升至6.0x，增长20%</p>
+                    </div>
+                    <div class="finding-item" style="border-left-color: var(--success);">
+                        <span class="finding-number" style="background: var(--success);">✓</span>
+                        <p class="finding-text">收入增长最为显著（+44%），在花费仅增加20%的情况下，回报大幅提升</p>
+                    </div>
+                    <div class="finding-item" style="border-left-color: var(--warning);">
+                        <span class="finding-number" style="background: var(--warning);">!</span>
+                        <p class="finding-text">CTR和CVR保持不变，说明漏斗转化效率未提升，增长主要来自流量规模扩大</p>
+                    </div>
+                    <div class="finding-item" style="border-left-color: var(--primary);">
+                        <span class="finding-number" style="background: var(--primary);">→</span>
+                        <p class="finding-text">建议在保持流量增长的同时，优化转化路径以进一步提升CVR</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // State
+        let currentPage = 'input';
+        let selectedForCompare = [];
+        let pendingFileData = null;
+        let currentReports = [
+            { id: 1, title: '营销活动分析报告', type: '综合', date: '2024-01-31', spend: 10000, roi: 5.0, revenue: 50000 },
+            { id: 2, title: '营销活动分析报告', type: '渠道', date: '2024-01-28', spend: 5000, roi: 6.2, revenue: 31000 },
+            { id: 3, title: '营销活动分析报告', type: '诊断', date: '2024-01-25', spend: 8000, roi: 3.8, revenue: 30000 }
+        ];
+
+        // Page Navigation
+        function showPage(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            document.querySelectorAll('.page-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const pageIndex = ['input', 'report', 'history', 'compare'].indexOf(pageId);
+            if (pageIndex >= 0) {
+                document.querySelectorAll('.page-nav-btn')[Math.min(pageIndex, 2)].classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close dropdown when changing pages
+            closeDropdownCompare();
+
+            // Initialize dropdown list for report page
+            if (pageId === 'report') {
+                initDropdownCompareList();
+            }
+        }
+
+        // ========== Multi-Channel Input Functions ==========
+
+        function removeChannel(id) {
+            const rows = document.querySelectorAll('.channel-row');
+            if (rows.length <= 1) {
+                alert('至少需要保留一个渠道');
+                return;
+            }
+            const row = document.getElementById(`channel-${id}`);
+            if (row) {
+                row.remove();
+                updateChannelTotals();
+                renderPickerItems(); // re-enable button if channels were removed
+            }
+        }
+
+        function updateChannelTotals() {
+            let totalSpend = 0, totalImpression = 0, totalClick = 0, totalConversion = 0, totalRevenue = 0;
+            
+            document.querySelectorAll('.channel-row').forEach(row => {
+                const inputs = row.querySelectorAll('input[type="number"]');
+                if (inputs.length >= 5) {
+                    totalSpend += parseFloat(inputs[0].value) || 0;
+                    totalImpression += parseFloat(inputs[1].value) || 0;
+                    totalClick += parseFloat(inputs[2].value) || 0;
+                    totalConversion += parseFloat(inputs[3].value) || 0;
+                    totalRevenue += parseFloat(inputs[4].value) || 0;
+                }
+            });
+            
+            document.getElementById('total-spend').textContent = `¥${totalSpend.toLocaleString()}`;
+            document.getElementById('total-impression').textContent = totalImpression.toLocaleString();
+            document.getElementById('total-click').textContent = totalClick.toLocaleString();
+            document.getElementById('total-conversion').textContent = totalConversion.toLocaleString();
+            document.getElementById('total-revenue').textContent = `¥${totalRevenue.toLocaleString()}`;
+        }
+
+        // Listen for input changes
+        document.addEventListener('input', function(e) {
+            if (e.target.classList.contains('channel-input')) {
+                updateChannelTotals();
+            }
+        });
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('channel-name-input')) {
+                updateChannelTotals();
+            }
+        });
+
+        // ========== Channel Picker Functions ==========
+        const PREDEFINED_CHANNELS = [
+            { name: '搜索引擎', icon: '🔍', spend: 5000, impression: 50000, click: 2500, conversion: 100, revenue: 30000 },
+            { name: '社交媒体', icon: '📱', spend: 4000, impression: 40000, click: 2000, conversion: 130, revenue: 26000 },
+            { name: '电商平台', icon: '🛒', spend: 3000, impression: 30000, click: 1500, conversion: 10, revenue: 16000 },
+            { name: '线下活动', icon: '🎪', spend: 2000, impression: 20000, click: 1000, conversion: 5, revenue: 8000 }
+        ];
+
+        function getCurrentChannelNames() {
+            const names = [];
+            document.querySelectorAll('.channel-name-input').forEach(input => {
+                if (input.value.trim()) names.push(input.value.trim());
+            });
+            return names;
+        }
+
+        function getAvailableChannels() {
+            const current = getCurrentChannelNames();
+            return PREDEFINED_CHANNELS.filter(ch => !current.includes(ch.name));
+        }
+
+        function renderPickerItems() {
+            const picker = document.getElementById('channelPicker');
+            const btn = document.getElementById('btn-add-channel');
+            const available = getAvailableChannels();
+
+            if (available.length === 0) {
+                btn.disabled = true;
+                picker.classList.remove('visible');
+                return;
+            }
+
+            btn.disabled = false;
+            picker.innerHTML = available.map(ch => `
+                <div class="channel-picker-item" data-channel="${ch.name}" data-icon="${ch.icon}"
+                     data-spend="${ch.spend}" data-impression="${ch.impression}"
+                     data-click="${ch.click}" data-conversion="${ch.conversion}" data-revenue="${ch.revenue}">
+                    <span class="picker-icon">${ch.icon}</span>
+                    <span class="picker-name">${ch.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function showChannelPicker() {
+            renderPickerItems();
+            const picker = document.getElementById('channelPicker');
+            if (!picker.classList.contains('visible')) {
+                picker.classList.add('visible');
+            }
+        }
+
+        function hideChannelPicker() {
+            document.getElementById('channelPicker').classList.remove('visible');
+        }
+
+        // Find existing channel row by channel name
+        function findChannelRowByName(name, excludeRowId) {
+            const rows = document.querySelectorAll('.channel-row');
+            for (const row of rows) {
+                if (excludeRowId && row.id === excludeRowId) continue;
+                const select = row.querySelector('.channel-name-input');
+                if (select && select.value === name) return row;
+            }
+            return null;
+        }
+
+        // Handle channel type change from select dropdown
+        function onChannelTypeChange(select) {
+            const row = select.closest('.channel-row');
+            const newName = select.value;
+            const predefined = PREDEFINED_CHANNELS.find(ch => ch.name === newName);
+
+            // Update icon
+            const icon = row.querySelector('.channel-icon');
+            if (icon && predefined) icon.textContent = predefined.icon;
+
+            // Conflict check: another row already has this channel type
+            const existingRow = findChannelRowByName(newName, row.id);
+            if (existingRow) {
+                const ok = confirm(`「${newName}」已在列表中存在。\n\n点击"确定"将当前行切换为该渠道（覆盖现有那行数据），点击"取消"则恢复原类型。`);
+                if (ok) {
+                    // Replace existing row's data with current row's values, then remove this row
+                    const existingInputs = existingRow.querySelectorAll('input[type="number"]');
+                    const currentInputs = row.querySelectorAll('input[type="number"]');
+                    currentInputs.forEach((inp, i) => {
+                        if (existingInputs[i]) existingInputs[i].value = inp.value;
+                    });
+                    row.remove();
+                    updateChannelTotals();
+                    renderPickerItems();
+                } else {
+                    // Revert select to previous value
+                    const prevValue = row.dataset.lastValue || PREDEFINED_CHANNELS[0].name;
+                    select.value = prevValue;
+                    const prevIcon = row.querySelector('.channel-icon');
+                    const prevPredefined = PREDEFINED_CHANNELS.find(ch => ch.name === prevValue);
+                    if (prevIcon && prevPredefined) prevIcon.textContent = prevPredefined.icon;
+                }
+                return;
+            }
+
+            row.dataset.lastValue = newName;
+            renderPickerItems();
+        }
+
+        // Add channel by name (used by picker)
+        function addChannelByName(name, icon, spend, impression, click, conversion, revenue) {
+            const channelList = document.querySelector('.channel-list');
+            const row = document.createElement('div');
+            row.className = 'channel-row';
+            const rowId = Date.now();
+            row.id = `channel-${rowId}`;
+            row.dataset.lastValue = name;
+            row.innerHTML = `
+                <button class="channel-remove" onclick="removeChannel(${rowId})" title="移除">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <div class="channel-name">
+                    <div class="channel-icon">${icon}</div>
+                    <select class="channel-name-input" onchange="onChannelTypeChange(this)">
+                        ${PREDEFINED_CHANNELS.map(ch => `<option value="${ch.name}" ${ch.name === name ? 'selected' : ''}>${ch.name}</option>`).join('')}
+                    </select>
+                </div>
+                <input type="number" class="channel-input" value="${spend}" placeholder="0">
+                <input type="number" class="channel-input" value="${impression}" placeholder="0">
+                <input type="number" class="channel-input" value="${click}" placeholder="0">
+                <input type="number" class="channel-input" value="${conversion}" placeholder="0">
+                <input type="number" class="channel-input" value="${revenue}" placeholder="0">
+            `;
+            channelList.appendChild(row);
+            updateChannelTotals();
+            hideChannelPicker();
+        }
+
+        // Channel picker event delegation
+        document.addEventListener('click', function(e) {
+            // Picker item clicked
+            const pickerItem = e.target.closest('.channel-picker-item');
+            if (pickerItem) {
+                e.stopPropagation();
+                addChannelByName(
+                    pickerItem.dataset.channel,
+                    pickerItem.dataset.icon,
+                    pickerItem.dataset.spend,
+                    pickerItem.dataset.impression,
+                    pickerItem.dataset.click,
+                    pickerItem.dataset.conversion,
+                    pickerItem.dataset.revenue
+                );
+                return;
+            }
+
+            // Button clicked — show picker
+            const addBtn = e.target.closest('.btn-add-channel');
+            if (addBtn && !addBtn.disabled) {
+                const picker = document.getElementById('channelPicker');
+                if (picker.classList.contains('visible')) {
+                    hideChannelPicker();
+                } else {
+                    showChannelPicker();
+                }
+                return;
+            }
+
+            // Click outside — hide picker
+            if (!e.target.closest('.channel-picker') && !e.target.closest('.btn-add-channel')) {
+                hideChannelPicker();
+            }
+        });
+
+        // ========== File Upload & Template Functions ==========
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function processFile(file) {
+            const extension = file.name.split('.').pop().toLowerCase();
+            
+            if (extension === 'csv') {
+                parseCSV(file);
+            } else if (['xlsx', 'xls'].includes(extension)) {
+                parseExcel(file);
+            } else {
+                alert('不支持的文件格式，请上传 CSV 或 Excel 文件');
+            }
+        }
+
+        function parseCSV(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const lines = content.split('\n').filter(line => line.trim());
+                
+                if (lines.length < 2) {
+                    alert('CSV 文件内容为空或格式不正确');
+                    return;
+                }
+                
+                // Parse CSV - detect multi-channel by header
+                const headers = lines[0].split(',').map(h => h.trim());
+                
+                // Check if it's multi-channel format (has Sheet/Channel column)
+                if (headers[0].toLowerCase().includes('channel') || headers[0].toLowerCase().includes('sheet')) {
+                    parseMultiChannelCSV(content);
+                } else {
+                    parseSingleChannelCSV(content);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function parseSingleChannelCSV(content) {
+            // For single channel, just show preview and confirm
+            const lines = content.split('\n').filter(line => line.trim());
+            const headers = lines[0].split(',').map(h => h.trim());
+            const data = lines.slice(1).map(line => {
+                const values = line.split(',').map(v => v.trim());
+                const row = {};
+                headers.forEach((h, i) => {
+                    row[h] = values[i] || '';
+                });
+                return row;
+            });
+            
+            showFilePreview([{ name: '单渠道数据', headers, data }]);
+        }
+
+        function parseMultiChannelCSV(content) {
+            // Parse multi-channel CSV (Channel, Spend, Impression, Click, Conversion, Revenue)
+            const lines = content.split('\n').filter(line => line.trim());
+            const sheets = {};
+            
+            lines.slice(1).forEach(line => {
+                const values = line.split(',').map(v => v.trim());
+                if (values.length >= 6) {
+                    const channelName = values[0];
+                    if (!sheets[channelName]) {
+                        sheets[channelName] = {
+                            name: channelName,
+                            headers: ['花费', '曝光量', '点击量', '转化数', '收入'],
+                            data: []
+                        };
+                    }
+                    sheets[channelName].data.push({
+                        '花费': values[1],
+                        '曝光量': values[2],
+                        '点击量': values[3],
+                        '转化数': values[4],
+                        '收入': values[5]
+                    });
+                }
+            });
+            
+            showFilePreview(Object.values(sheets));
+        }
+
+        function parseExcel(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const sheets = [];
+
+                    workbook.SheetNames.forEach(sheetName => {
+                        const sheet = workbook.Sheets[sheetName];
+                        const json = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+                        if (json.length < 2) return;
+
+                        const headers = json[0].map(h => String(h).trim());
+                        const dataRows = json.slice(1).filter(row => row.some(cell => cell !== undefined && cell !== null && cell !== ''));
+
+                        // Detect channel name column
+                        const nameIdx = headers.findIndex(h => /channel|sheet|渠道|名称/i.test(h));
+
+                        if (nameIdx >= 0) {
+                            // Multi-channel format: Group by channel name
+                            const grouped = {};
+                            dataRows.forEach(row => {
+                                const name = String(row[nameIdx] || '').trim();
+                                if (!name) return;
+                                if (!grouped[name]) {
+                                    grouped[name] = { name, headers: headers.filter((_, i) => i !== nameIdx), data: [] };
+                                }
+                                const obj = {};
+                                headers.forEach((h, i) => {
+                                    if (i !== nameIdx) obj[h] = row[i];
+                                });
+                                grouped[name].data.push(obj);
+                            });
+                            Object.values(grouped).forEach(g => sheets.push(g));
+                        } else {
+                            // Single channel / sheet
+                            sheets.push({
+                                name: sheetName,
+                                headers: headers,
+                                data: dataRows.map(row => {
+                                    const obj = {};
+                                    headers.forEach((h, i) => { obj[h] = row[i]; });
+                                    return obj;
+                                })
+                            });
+                        }
+                    });
+
+                    if (sheets.length === 0) {
+                        alert('Excel 文件内容为空或格式不正确');
+                        return;
+                    }
+                    showFilePreview(sheets);
+                } catch (err) {
+                    alert('无法解析 Excel 文件，请确认文件格式正确');
+                    console.error(err);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function showFilePreview(sheets) {
+            pendingFileData = sheets;
+            
+            const content = document.getElementById('filePreviewContent');
+            let html = '';
+            
+            sheets.forEach((sheet, index) => {
+                html += `<div style="margin-bottom: ${index < sheets.length - 1 ? '20px' : '0'};">`;
+                html += `<div style="font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">`;
+                html += `<span style="background: var(--primary-light); padding: 2px 8px; border-radius: 4px; font-size: 11px;">${index + 1}</span>`;
+                html += `<span>${sheet.name}</span>`;
+                html += `</div>`;
+                html += `<table class="excel-preview">`;
+                html += `<thead><tr><th>${sheet.headers.join('</th><th>')}</th></tr></thead>`;
+                html += `<tbody>`;
+                sheet.data.slice(0, 3).forEach(row => {
+                    html += `<tr><td>${sheet.headers.map(h => row[h] || '-').join('</td><td>')}</td></tr>`;
+                });
+                if (sheet.data.length > 3) {
+                    html += `<tr><td colspan="${sheet.headers.length}" style="text-align: center; color: var(--text-tertiary);">...还有 ${sheet.data.length - 3} 行</td></tr>`;
+                }
+                html += `</tbody></table></div>`;
+            });
+            
+            content.innerHTML = html;
+            
+            const modal = document.getElementById('filePreviewModal');
+            modal.classList.add('show');
+        }
+
+        function closeFilePreview() {
+            const modal = document.getElementById('filePreviewModal');
+            modal.classList.remove('show');
+            pendingFileData = null;
+        }
+
+        function confirmFileImport() {
+            if (!pendingFileData || pendingFileData.length === 0) return;
+
+            // Detect conflicts with existing channels
+            const existingNames = getCurrentChannelNames();
+            const incomingNames = pendingFileData.map(s => s.name).filter(Boolean);
+            const conflicts = incomingNames.filter(n => existingNames.includes(n));
+
+            // Check max channel limit (4)
+            const maxChannels = PREDEFINED_CHANNELS.length;
+            const nonConflictCount = incomingNames.filter(n => !conflicts.includes(n)).length;
+            const totalAfter = existingNames.length - conflicts.length + nonConflictCount;
+            if (totalAfter > maxChannels) {
+                alert(`渠道总数不能超过 ${maxChannels} 个。当前已存在 ${existingNames.length} 个，本次导入 ${incomingNames.length} 个，请先移除部分渠道后重试。`);
+                return;
+            }
+
+            // Build a queue of channels to process with per-channel confirmation
+            const queue = [...pendingFileData];
+            let skipped = 0;
+
+            const importNext = () => {
+                if (queue.length === 0) {
+                    closeFilePreview();
+                    updateChannelTotals();
+                    renderPickerItems();
+                    if (skipped > 0) {
+                        alert(`导入完成。已跳过 ${skipped} 个冲突渠道。`);
+                    }
+                    return;
+                }
+
+                const sheet = queue.shift();
+                if (!sheet.name) { importNext(); return; }
+
+                const existingRow = findChannelRowByName(sheet.name);
+
+                if (existingRow) {
+                    const ok = confirm(
+                        `检测到「${sheet.name}」渠道已存在。\n\n` +
+                        `当前数据将【保留】，新数据来自文件。\n\n` +
+                        `点击"确定"将覆盖现有数据，点击"取消"则跳过该渠道。`
+                    );
+                    if (ok) {
+                        // Overwrite: update inputs in the existing row
+                        const data = sheet.data[0] || {};
+                        const inputs = existingRow.querySelectorAll('input[type="number"]');
+                        const spend = data['花费'] || data['spend'] || 0;
+                        const impression = data['曝光量'] || data['impression'] || 0;
+                        const click = data['点击量'] || data['click'] || 0;
+                        const conversion = data['转化数'] || data['conversion'] || 0;
+                        const revenue = data['收入'] || data['revenue'] || 0;
+                        const values = [spend, impression, click, conversion, revenue];
+                        inputs.forEach((inp, i) => { if (values[i] !== undefined) inp.value = values[i]; });
+                    } else {
+                        skipped++;
+                    }
+                } else {
+                    const data = sheet.data[0] || {};
+                    const predefined = PREDEFINED_CHANNELS.find(ch => ch.name === sheet.name);
+                    addChannelByName(
+                        sheet.name,
+                        predefined ? predefined.icon : '📊',
+                        data['花费'] || data['spend'] || 0,
+                        data['曝光量'] || data['impression'] || 0,
+                        data['点击量'] || data['click'] || 0,
+                        data['转化数'] || data['conversion'] || 0,
+                        data['收入'] || data['revenue'] || 0
+                    );
+                }
+                importNext();
+            };
+
+            importNext();
+        }
+
+        function downloadTemplate(format = 'csv') {
+            const header = ['Channel', '花费', '曝光量', '点击量', '转化数', '收入'];
+            const rows = [
+                ['搜索引擎', 5000, 50000, 2500, 100, 30000],
+                ['社交媒体', 4000, 40000, 2000, 130, 26000],
+                ['电商平台', 3000, 30000, 1500, 10, 16000],
+                ['线下活动', 2000, 20000, 1000, 5, 8000]
+            ];
+
+            if (format === 'xlsx') {
+                const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, '渠道数据');
+                XLSX.writeFile(wb, '多渠道营销数据模板.xlsx');
+            } else {
+                const csvContent = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+                const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', '多渠道营销数据模板.csv');
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            document.querySelectorAll('.page-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const pageIndex = ['input', 'report', 'history', 'compare'].indexOf(pageId);
+            if (pageIndex >= 0) {
+                document.querySelectorAll('.page-nav-btn')[Math.min(pageIndex, 2)].classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close dropdown when changing pages
+            closeDropdownCompare();
+
+            // Initialize dropdown list for report page
+            if (pageId === 'report') {
+                initDropdownCompareList();
+            }
+        }
+
+        // Toggle chip selection
+        function toggleChip(chip) {
+            chip.classList.toggle('selected');
+            const checkbox = chip.querySelector('.chip-checkbox');
+            if (chip.classList.contains('selected')) {
+                checkbox.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>`;
+            } else {
+                checkbox.innerHTML = '';
+            }
+        }
+
+        // Select template
+        function selectTemplate(template) {
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            template.classList.add('selected');
+        }
+
+        // Generate report
+        function generateReport() {
+            showPage('report');
+        }
+
+        // Dropdown Compare
+        function toggleDropdownCompare() {
+            const panel = document.getElementById('dropdownComparePanel');
+            const btn = document.getElementById('dropdownCompareBtn');
+            panel.classList.toggle('show');
+            btn.classList.toggle('active');
+        }
+
+        function closeDropdownCompare() {
+            const panel = document.getElementById('dropdownComparePanel');
+            const btn = document.getElementById('dropdownCompareBtn');
+            panel.classList.remove('show');
+            btn.classList.remove('active');
+        }
+
+        // Initialize dropdown list
+        function initDropdownCompareList() {
+            const container = document.getElementById('dropdownCompareList');
+            container.innerHTML = currentReports.map(report => `
+                <div class="dropdown-item" onclick="selectReportForCompare(${report.id})" id="dropdown-item-${report.id}">
+                    <div class="dropdown-item-radio"></div>
+                    <div class="dropdown-item-content">
+                        <div class="dropdown-item-title">${report.title}</div>
+                        <div class="dropdown-item-meta">${report.date} · 花费 ¥${report.spend.toLocaleString()}</div>
+                    </div>
+                    <div class="dropdown-item-stats">
+                        <div class="dropdown-item-stat">${report.roi}x</div>
+                        <div class="dropdown-item-stat-label">ROI</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Select report for compare from dropdown
+        function selectReportForCompare(id) {
+            selectedForDropdown = id;
+            
+            // Update UI
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                const itemId = parseInt(item.id.replace('dropdown-item-', ''));
+                if (itemId === id) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+
+            const hint = document.getElementById('dropdownHint');
+            const action = document.getElementById('dropdownCompareAction');
+            
+            if (id) {
+                const report = currentReports.find(r => r.id === id);
+                hint.textContent = `已选择：${report.title}`;
+                action.disabled = false;
+            } else {
+                hint.textContent = '请选择一个历史报告';
+                action.disabled = true;
+            }
+        }
+
+        // Start compare from dropdown
+        function startCompareFromDropdown() {
+            if (selectedForDropdown) {
+                showPage('compare');
+            }
+        }
+
+        // Toggle select report in history page
+        function toggleSelectReport(id) {
+            const index = selectedForCompare.indexOf(id);
+            if (index > -1) {
+                selectedForCompare.splice(index, 1);
+            } else if (selectedForCompare.length < 3) {
+                selectedForCompare.push(id);
+            }
+            updateCompareBar();
+        }
+
+        // Update compare bar
+        function updateCompareBar() {
+            const bar = document.getElementById('compareBar');
+            const count = selectedForCompare.length;
+            
+            if (count > 0) {
+                bar.classList.add('active');
+            } else {
+                bar.classList.remove('active');
+            }
+
+            // Update report items selection state
+            document.querySelectorAll('.report-item').forEach(item => {
+                const id = parseInt(item.id.replace('report-item-', ''));
+                if (selectedForCompare.includes(id)) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+
+            document.getElementById('compareBarCount').textContent = `已选 ${count} 份（需选择2份）`;
+            
+            const selectedContainer = document.getElementById('compareBarSelected');
+            selectedContainer.innerHTML = selectedForCompare.map(id => {
+                const report = currentReports.find(r => r.id === id);
+                return `<div class="compare-bar-chip">
+                    ${report.title}
+                    <button class="compare-bar-chip-remove" onclick="removeFromCompare(${id})">×</button>
+                </div>`;
+            }).join('');
+
+            document.getElementById('btnCompareAction').disabled = count < 2;
+        }
+
+        // Remove from compare
+        function removeFromCompare(id) {
+            const index = selectedForCompare.indexOf(id);
+            if (index > -1) {
+                selectedForCompare.splice(index, 1);
+            }
+            updateCompareBar();
+        }
+
+        // Clear selection
+        function clearSelection() {
+            selectedForCompare = [];
+            updateCompareBar();
+        }
+
+        // Start compare
+        function startCompare() {
+            if (selectedForCompare.length >= 2) {
+                showPage('compare');
+            }
+        }
+
+        // View report from history
+        function viewReportFromHistory(id) {
+            showPage('report');
+        }
+
+        // Delete report
+        function deleteReport(id) {
+            if (confirm('确定要删除这份报告吗？')) {
+                currentReports = currentReports.filter(r => r.id !== id);
+                selectedForCompare = selectedForCompare.filter(r => r !== id);
+                updateCompareBar();
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.querySelector('.dropdown-compare');
+            if (dropdown && !dropdown.contains(e.target)) {
+                closeDropdownCompare();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initDropdownCompareList();
+            updateChannelTotals();
+        });
+    </script>
+</body>
+</html>
